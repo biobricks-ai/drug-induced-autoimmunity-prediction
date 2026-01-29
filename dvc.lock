@@ -1,0 +1,36 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: .venv/bin/python stages/01_download.py
+    deps:
+    - path: stages/01_download.py
+      hash: md5
+      md5: 1689ca3fa2ae1e7e8a1f0536fedb50c3
+      size: 599
+    outs:
+    - path: download/data.zip
+      hash: md5
+      md5: a0698f8e6ff18367cb4edec7c1576c82
+      size: 161862
+    - path: download/unzipped
+      hash: md5
+      md5: dccbb97870f7e1abc7699a10bd8e255f.dir
+      size: 472672
+      nfiles: 3
+  build:
+    cmd: .venv/bin/python stages/02_build.py
+    deps:
+    - path: download/unzipped
+      hash: md5
+      md5: dccbb97870f7e1abc7699a10bd8e255f.dir
+      size: 472672
+      nfiles: 3
+    - path: stages/02_build.py
+      hash: md5
+      md5: 64985413d5227a4d749f66f5947e1324
+      size: 1307
+    outs:
+    - path: brick/drug_induced_autoimmunity_prediction.parquet
+      hash: md5
+      md5: 0ff675a39eb155c0e19c472fa16121cf
+      size: 349781

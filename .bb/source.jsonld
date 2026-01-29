@@ -1,0 +1,16 @@
+{
+    "@context": {
+        "schema": "http://schema.org/",
+        "bb": "http://biobricks.ai/metadata/"
+    },
+    "@type": "bb:Dataset",
+    "name": "drug-induced-autoimmunity-prediction",
+    "description": "Molecular descriptors and labels for drug-induced autoimmunity prediction. Contains training and test sets with RDKit descriptors.",
+    "url": "https://archive.ics.uci.edu/dataset/1104/drug_induced_autoimmunity_prediction",
+    "license": "See source",
+    "version": "1.0",
+    "distribution": {
+        "@type": "bb:ParquetDistribution",
+        "location": "brick/drug_induced_autoimmunity_prediction.parquet"
+    }
+}
