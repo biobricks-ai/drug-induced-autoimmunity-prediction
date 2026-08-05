@@ -1,16 +1,42 @@
 {
-    "@context": {
-        "schema": "http://schema.org/",
-        "bb": "http://biobricks.ai/metadata/"
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/drug-induced-autoimmunity-prediction",
+  "dcterms:title": "Drug-Induced Autoimmunity Prediction",
+  "dcterms:description": "Molecular descriptors and labels for drug-induced autoimmunity (DIA) prediction, containing training and test sets with RDKit descriptors. Downloaded from the UCI Machine Learning Repository, dataset 1104 (drug_induced_autoimmunity_prediction).",
+  "dcterms:license": "https://creativecommons.org/licenses/by/4.0/",
+  "biobricks:licenseName": "CC BY 4.0",
+  "biobricks:licenseClass": "attribution",
+  "biobricks:merckCommercialUse": "permitted",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "https://archive.ics.uci.edu/dataset/1104/drug_induced_autoimmunity_prediction",
+      "quote": "This dataset is licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) license. This ... allows for the sharing and adaptation of the datasets for any purpose, provided that the appropriate credit is given.",
+      "confidence": "high"
     },
-    "@type": "bb:Dataset",
-    "name": "drug-induced-autoimmunity-prediction",
-    "description": "Molecular descriptors and labels for drug-induced autoimmunity prediction. Contains training and test sets with RDKit descriptors.",
-    "url": "https://archive.ics.uci.edu/dataset/1104/drug_induced_autoimmunity_prediction",
-    "license": "See source",
-    "version": "1.0",
-    "distribution": {
-        "@type": "bb:ParquetDistribution",
-        "location": "brick/drug_induced_autoimmunity_prediction.parquet"
+    {
+      "source": "stages/01_download.py",
+      "quote": "url = \"https://archive.ics.uci.edu/static/public/1104/drug_induced_autoimmunity_prediction.zip\"",
+      "confidence": "high"
+    },
+    {
+      "source": ".bb/source.jsonld",
+      "quote": "\"url\": \"https://archive.ics.uci.edu/dataset/1104/drug_induced_autoimmunity_prediction\", \"license\": \"See source\"",
+      "confidence": "low"
     }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Determined by annotation agent (Claude). The repo's own .bb/source.jsonld recorded license as 'See source' (unresolved). The UCI Machine Learning Repository landing page for dataset 1104 explicitly states the dataset is licensed CC BY 4.0, allowing sharing and adaptation for any purpose with attribution. Class attribution, commercial use permitted with attribution.",
+  "dcterms:publisher": "UCI Machine Learning Repository",
+  "dcterms:identifier": "https://archive.ics.uci.edu/dataset/1104/drug_induced_autoimmunity_prediction",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://archive.ics.uci.edu/dataset/1104/drug_induced_autoimmunity_prediction",
+      "dcterms:title": "Drug-Induced Autoimmunity Prediction (UCI ML Repository, dataset 1104)",
+      "dcterms:license": "https://creativecommons.org/licenses/by/4.0/",
+      "dcat:downloadURL": "https://archive.ics.uci.edu/static/public/1104/drug_induced_autoimmunity_prediction.zip",
+      "dcterms:publisher": "UCI Machine Learning Repository"
+    }
+  ]
 }
